@@ -135,10 +135,10 @@ const URF=/^(ka|ki|ke|kay|ko|ne|nay|se|mein|hai|hain|tha|thi|wo|woh|ye|yeh|aur|j
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let get,G,vm,keys,topIx,DV,TV,TS;const shards=new Map();
 const lazy={};
-const loadVocab=()=>lazy.v??=get('vocab.json').then(j=>{G=j;G.v=j.v.split(' ');G.dl=b64(j.dl);vm=new Map(G.v.map((w,i)=>[w,i]));keys=new Map();
+const loadVocab=()=>lazy.v=lazy.v||get('vocab.json').then(j=>{G=j;G.v=j.v.split(' ');G.dl=b64(j.dl);vm=new Map(G.v.map((w,i)=>[w,i]));keys=new Map();
  G.v.forEach((w,i)=>{if(w<'\u0600'||G.df[i]<3)return;const r=rom(w),k=key(r);keys.has(k)||keys.set(k,[]);keys.get(k).push([r,i])});
  topIx=new Map();TOP.forEach((g,i)=>g.forEach(p=>{const s=split(p);if(s.length==1)for(const w of[s[0],stem(s[0])])topIx.has(w)||topIx.set(w,i)}))}).catch(e=>{lazy.v=null;throw e});
-const loadVec=()=>lazy.m??=Promise.all([get('vec-d.json'),get('vec-t.json')]).then(([d,t])=>{const i=s=>new Int8Array(b64(s).buffer);DV=i(d[0]);TV=i(t[0]);TS=b64(t[1])}).catch(e=>{lazy.m=null;throw e});
+const loadVec=()=>lazy.m=lazy.m||Promise.all([get('vec-d.json'),get('vec-t.json')]).then(([d,t])=>{const i=s=>new Int8Array(b64(s).buffer);DV=i(d[0]);TV=i(t[0]);TS=b64(t[1])}).catch(e=>{lazy.m=null;throw e});
 const shard=n=>{if(!shards.has(n)){const p=get(`si-${n}.json`).then(a=>new Map(a));p.catch(()=>shards.delete(n));shards.set(n,p)}return shards.get(n)};
 const sound=w=>{const q=rom(w),k=key(q);if(!k&&q.length<2)return[];
  return(keys.get(k)||(/ch/.test(w)&&!/chh/.test(w)?keys.get(key(rom(w.replace(/ch/g,'chh')))):0)||[]).map(([r,i])=>[i,dist(q,r)-(q==r?.25:0)-.13*Math.log(G.df[i])]).sort((a,b)=>a[1]-b[1]).slice(0,4).filter((x,_,a)=>x[1]<a[0][1]+.45&&x[1]<1.1).map(([i,s],n)=>[i,n?.6:.95])};
