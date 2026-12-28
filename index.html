@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>صحاح ستہ لائبریری</title>
-<meta name="claude:search" content="A free online library of the six canonical hadith books (Sihah Sitta / Kutub al-Sittah) with vowelled Arabic, Urdu and English translation. Readers browse by book and chapter, search text, filter by Makki or Madani period, and find hadiths by the Quran verse they are linked to. Urdu right-to-left interface with a cobalt and turquoise tile header, similar to a hadith website.">
+<meta name="claude:search" content="A free online library of the six canonical hadith books (Sihah Sitta / Kutub al-Sittah) with vowelled Arabic, Urdu and English translation. Readers browse by book and chapter, search by voice or typing with half-remembered words or a topic in Urdu, Roman Urdu, Hindi, Arabic or English, filter by Makki or Madani period, and find hadiths by the Quran verse they are linked to. Urdu right-to-left interface with a cobalt and turquoise tile header, similar to a hadith website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
@@ -34,6 +34,8 @@ header p{margin:0 0 14px;max-width:60ch;color:#dfe6ff}
 #sf{display:flex;gap:8px;flex-wrap:wrap}
 #sf input{flex:1 1 240px;min-height:52px;border:0;border-radius:6px;padding:0 16px;background:#fff;color:#131a33}
 #sf select{min-height:52px;border:0;border-radius:6px;padding:0 10px;background:#fff;color:#131a33;flex:0 1 170px}
+#sf .mic{background:#0d7f84;color:#fff;display:flex;align-items:center;gap:8px;padding:0 18px}#sf .mic svg{width:22px;height:26px;flex:none}#sf .mic.rec{background:#c8323c}#sf #lg{flex:0 1 120px}#vs{min-height:0;margin:8px 0 0;color:#fff}#vs:empty{display:none}.try{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px;color:#dfe6ff}.try button{background:none;border:1px solid #6f86d6;color:#fff;border-radius:6px;min-height:44px;padding:0 14px}
+.best{background:var(--soft);border-radius:8px;padding:8px 18px;margin:12px 0}
 #sf button{min-height:52px;border:0;border-radius:6px;background:var(--yel);color:#131a33;font-weight:700;padding:0 26px}
 nav{background:#0d7f84;color:#fff}
 nav .w{display:flex;gap:4px;overflow-x:auto}
@@ -45,7 +47,9 @@ nav a.on{border-color:var(--yel)}
 <div class="w top">
 <h1>صحاح ستہ لائبریری</h1>
 <p>حدیث کی چھ مستند کتابیں، اعراب والی عربی کے ساتھ اردو اور انگریزی ترجمہ، مکی و مدنی دور، اور متعلقہ قرآنی آیات۔</p>
-<form id="sf"><input id="q" type="search" placeholder="اردو، عربی یا English میں تلاش کریں" aria-label="تلاش"><select id="qb" aria-label="کتاب"><option value="">تمام کتابیں</option></select><button>تلاش</button></form>
+<form id="sf"><input id="q" type="search" placeholder="واقعہ، موضوع یا چند یاد الفاظ لکھیں یا بولیں" aria-label="تلاش"><button type="button" class="mic" id="mic" aria-pressed="false"><svg viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="7" y="1.5" width="8" height="13" rx="4"/><path d="M2.5 11.5a8.5 8.5 0 0 0 17 0M11 20v4.5"/></svg><span id="mt">بولیں</span></button><select id="lg" aria-label="بولنے کی زبان"><option value="ur-PK">اردو</option><option value="hi-IN">हिंदी</option><option value="en-US">English</option><option value="ar-SA">العربية</option></select><select id="qb" aria-label="کتاب"><option value="">تمام کتابیں</option></select><button>تلاش</button></form>
+<p id="vs" role="status"></p>
+<div class="try" id="try"><button>پیاسے کتے کو پانی پلایا</button><button>صبر</button><button>billi ko bandh diya</button><button>والدین</button><button>anger</button></div>
 </div>
 </header>
 <nav><div class="w"><a href="#home">کتابیں</a><a href="#quran">آیت سے حدیث</a><a href="#makki">مکی دور</a><a href="#madani">مدنی دور</a><a href="#about">ماخذ اور طریقہ</a></div></nav>
@@ -95,6 +99,7 @@ footer{background:var(--cob);color:#fff;padding-block:18px}footer p{margin:0}
 </style>
 <main class="w" id="app"><p class="msg">لائبریری کھل رہی ہے…</p></main>
 <footer><div class="w"><p>دینی مسئلے یا فتوے کے لیے کسی مستند عالم سے رجوع کریں۔ مکی و مدنی اور آیات کا ربط خودکار طریقے سے، دلیل کے ساتھ دکھایا گیا ہے۔</p></div></footer>
+<script src="engine.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),A=$('app');
@@ -114,8 +119,8 @@ const verses=async()=>{if(!V)V=new Map((await get('quran.json')).map(r=>[r[0]*10
 const label=n=>/^Q/.test(n)?'باب کا عنوان / معلق '+n.slice(1):/Q/.test(n)?'مقدمہ '+n.replace(/Q.*/,''):/M/.test(n)?'حدیث '+n.replace(/M.*/,'')+' (مزید سند)':'حدیث '+n;
 const title=x=>{const c=C[x[0]].c[x[1]];return BN[K[x[0]]][0]+'، '+c[1]};
 let tok=0,words=[];
-const hl=s=>{let h=esc(s);if(!words.length)return h;
- return h.split(/(\s+)/).map(w=>words.some(q=>norm(w).includes(q))&&!/^&#?\w*$/.test(w)?'<mark>'+w+'</mark>':w).join('')};
+const hl=s=>{if(!words.length)return esc(s);const W=new Set(words);
+ return String(s).split(/([\s.,،۔؛:"“”‘’'!؟?()\[\]{}«»*-]+)/).map(w=>w&&W.has(Engine.norm(w))?'<mark>'+esc(w)+'</mark>':esc(w)).join('')};
 const card=(x,r,Q)=>{const m=r.m,k=K[x[0]];
  const per=!m?'<span class="tag">زمانہ غیر متعین</span>':m[0]=='k'?'<span class="tag k">مکی دور</span>':'<span class="tag m">مدنی دور</span>';
  const why=!m?'متن یا راوی میں مکی یا مدنی ہونے کی واضح دلیل نہیں ملی۔':m[1]=='e'?'وجہ: حدیث میں ذکر ہے، '+esc(m[2]):'قرینہ: راوی '+esc(m[2]);
@@ -162,21 +167,39 @@ const sura=async(s,a)=>{const m=new Map();X.forEach(x=>x[4].forEach(v=>{if(Math.
  const t=S[s-1],Q=await verses(),q=a&&Q.get(s*1000+a);
  listView(`<p style="margin:0"><a href="#quran">تمام سورتیں</a></p><h2>سورۃ <span class="ar">${esc(t[0])}</span> <span class="lv">(${t[2]==1?'مکی':'مدنی'} سورت)</span></h2><div class="pick"><select id="ay" aria-label="آیت"><option value="">تمام آیات</option>${[...m].sort((x,y)=>x[0]-y[0]).map(([v,c])=>`<option value="${v}" ${v==a?'selected':''}>آیت ${v} (${c} احادیث)</option>`).join('')}</select></div>${q?`<div class="vv"><p class="ar">${esc(q[2])}</p><p>${esc(q[3])}</p><p class="en">${esc(q[4])}</p></div>`:''}`,X.filter(x=>x[4].some(v=>a?v==s*1000+a:Math.floor(v/1000)==s)));
  $('ay').onchange=e=>location.hash=e.target.value?`a-${s}-${e.target.value}`:'s-'+s};
-const search=async(q,bk)=>{reset();words=norm(q).split(/\s+/).filter(w=>w.length>1);if(!words.length)return;
- const W=words,phrase=norm(q).trim().replace(/\s+/g,' '),hits=[],vw=listView(`<h2>تلاش: ${esc(q)}</h2><p class="msg" id="sp" role="status" style="margin:0"></p>`,hits),t=tok;
- const jobs=[];C.forEach((b,bi)=>{if(!bk||b.k==bk)b.c.forEach((_,ci)=>jobs.push([bi,ci]))});
- const by=new Map();X.forEach(x=>{const k=x[0]+'-'+x[1];by.has(k)||by.set(k,new Map());by.get(k).set(x[2],x)});
- let i=0,done=0,bad=0,shown=0;const work=async()=>{while(i<jobs.length&&t==tok){const[b,c]=jobs[i++];try{for(const r of await chap(b,c)){const s=[r.a,r.u,r.e].map(norm);if(s.some(z=>W.every(w=>z.includes(w)))){const x=by.get(b+'-'+c).get(r.n);hits.push(x);x.sc=s.some(z=>z.includes(phrase))?0:1}}}catch{bad++}
-  done++;if(t!=tok)return;$('sp').textContent=done<jobs.length?`تلاش جاری ہے: ${done} / ${jobs.length} ابواب، ${n3(hits.length)} نتائج`:'';
-  if(hits.length&&!shown&&hits.length>=PS){shown=1;vw.add()}}};
- $('ls').innerHTML='';await Promise.all([1,2,3,4].map(work));if(t!=tok)return;
- hits.sort((a,b)=>a.sc-b.sc||a[0]-b[0]||a[1]-b[1]);vw.add();$('sp').textContent=bad?`${bad} ابواب نہیں کھل سکے، نتائج نامکمل ہو سکتے ہیں۔`:hits.length?'':'کوئی نتیجہ نہیں ملا۔ کم الفاظ یا مختلف املا آزمائیں۔'};
+let QA=null;
+const search=async(q,bk)=>{reset();const t=++tok;A.innerHTML=`<h2>تلاش: ${esc(q)}</h2><p class="msg" role="status">حدیثیں اور آیتیں ڈھونڈی جا رہی ہیں… پہلی بار چند سیکنڈ لگ سکتے ہیں۔</p>`;scrollTo({top:document.querySelector('main').offsetTop-8});
+ let r;try{[r,QA]=await Promise.all([Engine.run(q,bk?d=>X[d][0]==K.indexOf(bk):undefined),QA||get('quran-all.json')])}catch{if(t==tok)A.innerHTML='<p class="msg">تلاش مکمل نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔</p>';return}
+ if(t!=tok)return;words=r.words;const bi=K.indexOf(bk),hits=r.h.map(h=>X[h[0]]).filter(x=>bi<0||x[0]==bi),short=r.T.length<3;
+ const va=r.v.filter(v=>short||v[2]>=.6),ay=n=>va.slice(0,n).map(([d])=>{const y=QA[d],s=S[y[0]-1];return `<article><div class="hd"><b>سورۃ <span class="ar" style="font-size:22px">${esc(s[0])}</span> ${y[0]}:${y[1]}</b><span class="tag ${s[2]==1?'k':'m'}">${s[2]==1?'مکی':'مدنی'} سورت</span></div><p class="ar" lang="ar">${hl(y[2])}</p><div class="cols"><p>${hl(y[3])}</p><p class="en" lang="en">${hl(y[4])}</p></div>${X.some(x=>x[4].includes(y[0]*1000+y[1]))?`<div class="ft"><a href="#a-${y[0]}-${y[1]}">اس آیت سے جڑی احادیث</a></div>`:''}</article>`}).join('');
+ const head=`<h2>تلاش: ${esc(q)}</h2><div class="seg" id="jp"><button data-to="hs">احادیث (${hits.length>=300?'300+':hits.length})</button><button data-to="as">آیات (${va.length>=40?'40+':va.length})</button></div>${hits.length?`<p class="best" id="hs"><b>${short?'اس موضوع کی احادیث، سب سے قریب پہلے':'سب سے قریب حدیث سب سے اوپر ہے'}</b>${short?'':'<br>اگر یہ وہ نہیں جو آپ کے ذہن میں تھی تو نیچے اگلی دیکھیں، یا ایک دو لفظ اور بولیں۔'}</p>`:'<p class="msg" id="hs">کوئی ملتی جلتی حدیث نہیں ملی۔ دوسرے الفاظ میں بول کر یا لکھ کر دیکھیں۔</p>'}`;
+ listView(head,hits);
+ const sec=document.createElement('section');sec.id='as';sec.innerHTML=va.length?`<h2 style="margin-top:28px">قرآنی آیات</h2><div id="al">${ay(5)}</div>${va.length>5?'<button class="btn" id="am">مزید آیات دکھائیں</button>':''}`:'<h2 style="margin-top:28px">قرآنی آیات</h2><p class="msg">ان الفاظ سے ملتی کوئی آیت نہیں ملی۔</p>';
+ A.append(sec);if($('am'))$('am').onclick=()=>{$('al').innerHTML=ay(40);$('am').remove()};
+ $('jp').onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView()}};
+const go=(q)=>{q=q.trim();if(!q||!C)return;$('q').value=q;search(q,$('qb').value)};
+{const SR=self.SpeechRecognition||self.webkitSpeechRecognition,vs=$('vs'),mic=$('mic');let rc=null,heard='';
+ try{const l=localStorage.getItem('sitta-lang');if(l&&[...$('lg').options].some(o=>o.value==l))$('lg').value=l}catch{}
+ $('lg').onchange=()=>{try{localStorage.setItem('sitta-lang',$('lg').value)}catch{}};
+ const off=()=>{rc=null;mic.classList.remove('rec');mic.setAttribute('aria-pressed','false');$('mt').textContent='بولیں'};
+ const kb='اپنے کی بورڈ کا مائیک دبا کر تلاش کے خانے میں بولیں، تلاش ویسے ہی چلے گی۔';
+ const start=lang=>{heard='';const r=rc=new SR();r.lang=lang;r.interimResults=true;r.maxAlternatives=1;let err='';
+  r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(' ');$('q').value=heard};
+  r.onerror=e=>{err=e.error};
+  r.onend=()=>{if(rc!==r)return;off();
+   if(err=='language-not-supported'&&lang=='ur-PK'){start('hi-IN');return}
+   if(heard.trim()){vs.textContent='';go(heard);return}
+   vs.textContent=err=='not-allowed'||err=='service-not-allowed'?'مائیک کی اجازت نہیں ملی۔ براؤزر میں اجازت دیں، یا '+kb:err=='network'||err=='language-not-supported'?'اس براؤزر میں آواز کی سہولت نہیں چلی۔ '+kb:err=='audio-capture'?'مائیک نہیں ملا۔':err=='aborted'?'':'آواز سنائی نہیں دی۔ دوبارہ بولیں۔'};
+  try{r.start();mic.classList.add('rec');mic.setAttribute('aria-pressed','true');$('mt').textContent='سن رہا ہوں';vs.textContent='بولیں: کوئی واقعہ، موضوع یا جو چند الفاظ یاد ہوں۔'}catch{off();vs.textContent=kb}};
+ mic.onclick=()=>{if(rc){rc.stop();return}if(!SR){vs.textContent='اس براؤزر میں براہِ راست آواز کی سہولت نہیں۔ '+kb;$('q').focus();return}Engine.warm();start($('lg').value)};
+ $('try').onclick=e=>{const b=e.target.closest('button');if(b)go(b.textContent)};$('q').onfocus=()=>Engine.warm()}
 const about=()=>{tok++;const n=X.length,c=[0,0,0,0];let v=0;X.forEach(x=>{c[x[3]]++;v+=!!x[4].length});
  A.innerHTML=`<div class="about"><h2>متن کہاں سے ہے</h2><p>عربی، اردو اور انگریزی متن ان کھلے ذخیروں سے لیا گیا: hadith-api (sunnah.com کے متن پر مبنی)، Hadith Studio (islamicurdubooks.com) اور hadith-json۔ قرآن کا متن اور تراجم (فتح محمد جالندھری، Pickthall) quran-api سے ہیں۔ تراجم کے حقوق ان کے مترجمین اور ناشرین کے پاس ہیں؛ یہ لائبریری غیر تجارتی مطالعے کے لیے ہے۔</p>
 <h2>زیر زبر کی جانچ</h2><p>جہاں دو نسخے دستیاب تھے وہاں عربی متن لفظ بہ لفظ ملایا گیا۔ جس لفظ کے اعراب میں فرق ملا وہ اسی حدیث کے نیچے دونوں صورتوں میں لکھا ہے۔ ہر حدیث کے ساتھ اصل ماخذ کا لنک بھی ہے۔ یہ مشینی موازنہ ہے، کسی عالم کی تصحیح نہیں۔</p>
 <h2>مکی اور مدنی کیسے طے ہوا</h2><p>قرآن کی سورتوں کی طرح احادیث کی کوئی متفقہ مکی و مدنی فہرست موجود نہیں، اور قدیم محدثین نے یہ تقسیم باقاعدہ نہیں کی۔ اس لیے یہاں صرف دلیل پر نشان لگایا گیا، اور دلیل ہر حدیث پر لکھی ہے:</p>
 <ul><li>مکی دور: ${n3(c[1])} احادیث، جن میں معراج، غارِ حرا یا ہجرت سے پہلے کے کسی واقعے کا ذکر ہے۔</li><li>مدنی دور، واقعے سے: ${n3(c[2])} احادیث، جن میں بدر، احد، خیبر، فتح مکہ جیسے واقعات کا ذکر ہے۔</li><li>مدنی دور، راوی کے قرینے سے: ${n3(c[3])} احادیث، جن کے صحابی راوی مدینہ کے انصار تھے یا ہجرت کے بعد مسلمان ہوئے۔ یہ قرینہ ہے، قطعی ثبوت نہیں۔</li><li>غیر متعین: ${n3(c[0])} احادیث، جن میں واضح دلیل نہیں ملی۔</li></ul>
 <h2>آیت کا ربط کیسے طے ہوا</h2><p>${n3(v)} احادیث کے ساتھ آیات جڑی ہیں۔ ربط چار صورتوں میں دکھایا گیا: آیت حدیث کے متن میں ہو، مترجم نے حوالہ دیا ہو، محدث نے حدیث کو اس آیت کے باب میں رکھا ہو، یا اسی حدیث کی دوسری روایت میں آیت آئی ہو۔ باقی احادیث پر اندازے سے کوئی آیت نہیں لگائی گئی۔</p>
+<h2>تلاش کیسے کام کرتی ہے</h2><p>تلاش الفاظ، ان کی آواز (رومن اردو اور ہندی رسم الخط سمیت) اور اسی لائبریری کے متن پر تیار کیے گئے ایک چھوٹے معنوی ماڈل سے ہوتی ہے۔ یہ خود کوئی متن نہیں بناتی، صرف موجود احادیث اور آیات کو ترتیب دیتی ہے، اور کبھی مطلوبہ حدیث نیچے بھی آ سکتی ہے۔ آواز کو الفاظ میں آپ کا براؤزر بدلتا ہے (Chrome میں Google، iPhone پر Apple)؛ یہ لائبریری آواز محفوظ نہیں کرتی۔</p>
 <h2>جو چیزیں نامکمل ہیں</h2><p>کل ${n3(n)} اندراجات ہیں، جن میں ابواب کے عنوانات اور اضافی سندیں بھی شامل ہیں۔ صحیح مسلم (زیادہ تر مقدمہ) اور جامع ترمذی کے چند اندراجات کا انگریزی ترجمہ، اور گنتی کے چند اندراجات کا عربی یا اردو متن، ماخذ میں نہیں ملا۔ وہاں یہ بات لکھی ہوئی ہے۔</p></div>`};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1)||'home'),p=h.split('-');reset();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+(p[0]=='s'||p[0]=='a'?'quran':['b','c','h','all'].includes(p[0])?'home':h)));
@@ -191,7 +214,7 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1)||'home'),p=h.
  else if(p[0]=='about')about();else home()};
 A.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const[k,c,n]=b.dataset.copy.split('|'),r=(await chap(K.indexOf(k),c)).find(r=>r.n==n);
  try{await navigator.clipboard.writeText([r.a,show.u&&r.u,show.e&&r.e,BN[k][0]+'، '+label(n)].filter(Boolean).join('\n\n'));b.textContent='کاپی ہو گئی'}catch{b.textContent='کاپی نہیں ہو سکی'}});
-$('sf').onsubmit=e=>{e.preventDefault();if(C&&$('q').value.trim())search($('q').value,$('qb').value)};
+$('sf').onsubmit=e=>{e.preventDefault();go($('q').value)};Engine.init(get);
 Promise.all(['cat','index','suras'].map(x=>get(x+'.json'))).then(r=>{[C,X,S]=r;K=C.map(b=>b.k);$('qb').insertAdjacentHTML('beforeend',K.map(k=>`<option value="${k}">${BN[k][0]}</option>`).join(''));addEventListener('hashchange',()=>{route();scrollTo(0,A.offsetTop-60)});route()}).catch(()=>A.innerHTML='<p class="msg">لائبریری نہیں کھل سکی۔ صفحہ دوبارہ کھولیں۔</p>');
 }
 </script>
