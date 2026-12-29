@@ -36,6 +36,46 @@ const TOP=`صبر,sabr,sabar,patience,patient,सब्र
 پتھر,چٹان,patthar,pathar,stone,rock,पत्थर
 تیری,تمہاری,teri,tumhari,तेरी,तुम्हारी
 تین,teen,three,तीन
+جنازہ,جنائز,janaza,janazah,funeral,जनाज़ा,जनाजा
+حیض,ماہواری,haiz,haidh,menses,menstruation,हैज़
+وتر,witr,witar,वित्र
+تراویح,taraweeh,tarawih,तरावीह
+سجدہ,سجود,sajda,sajdah,prostration,सजदा
+امام,جماعت,jamaat,imamat,congregation,जमात
+خرید,فروخت,بیع,بیوع,kharid,farokht,sale,sell,ख़रीद
+گواہی,شہادت,شہود,gawahi,testimony,गवाही
+قسم,یمین,qasam,kasam,oath,क़सम,कसम
+نذر,منت,mannat,vow,मन्नत
+وصیت,وصیۃ,وصایا,wasiyat,bequest,वसीयत
+مہر,صداق,mehr,mahr,haq,dower,मेहर
+عدت,عدۃ,iddat,iddah,इद्दत
+خلع,khula,khul,ख़ुला
+رضاعت,رضاع,doodh,suckling,रज़ाअत
+ذبیحہ,ذبح,ذبائح,zabiha,zibah,slaughter,ज़बीहा
+ناپاکی,نجاست,نجاسۃ,najasat,napaki,impurity,नजासत
+خون,دم,khoon,khun,blood,ख़ून,खून
+قے,قیء,qay,ulti,vomit,उल्टी
+ریح,ہوا,reeh,wind,रीह
+مسح,موزے,خفین,masah,mozay,wiping,मसह
+قراءت,فاتحہ,qirat,fatiha,recitation,क़िराअत
+مزارعت,مزارعۃ,bataai,sharecropping,बटाई
+کرایہ,اجارہ,اجارۃ,kiraya,rent,hire,किराया
+رہن,گروی,rahan,girvi,mortgage,pledge,गिरवी
+امانت,ودیعت,ودیعۃ,amanat,अमानत
+ہبہ,تحفہ,ہدیہ,tohfa,hadiya,gift,तोहफ़ा
+وقف,waqf,वक़्फ़
+شکار,صید,shikar,hunting,शिकार
+سونا,ذہب,sona,gold,सोना
+چاندی,فضہ,chandi,silver,चांदी
+ریشم,حریر,resham,silk,रेशम
+قبلہ,qibla,क़िब्ला
+مسافر,قصر,musafir,traveler,traveller,मुसाफ़िर
+قاضی,قضاء,qazi,judge,क़ाज़ी
+ہاتھ,ید,hath,haath,hand,हाथ
+کاٹنا,کاٹ,کاٹا,قطع,تقطع,kaatna,katna,cut,काटना
+ٹوٹنا,ٹوٹتا,ٹوٹ,نقض,ینقض,تنقض,نواقض,ینقضہ,tootna,tutna,toot,totta,tootta,tut,nullify,invalidate,टूटता,टूटना,टूट
+بھول,بھولا,نسی,ناسیا,ناسی,bhool,bhul,bhoolkar,forget,forgot,भूल
+پیچھے,خلف,peeche,peechay,behind,पीछे
 سو,sou,hundred,सौ
 ننانوے,ninety,ninanway,निन्यानवे
 پیاسا,پیاس,عطش,pyasa,piyasa,pyaas,thirst,thirsty,प्यासा,प्यास
@@ -55,7 +95,7 @@ const TOP=`صبر,sabr,sabar,patience,patient,सब्र
 توبہ,استغفار,tauba,toba,taubah,maafi,repentance,repent,forgiveness,तौबा,माफ़ी,माफी
 دعا,dua,duaa,supplication,invocation,दुआ
 نکاح,شادی,nikah,shaadi,shadi,marriage,marry,निकाह,शादी
-طلاق,talaq,divorce,तलाक़,तलाक
+طلاق,talaq,divorc,divorce,तलाक़,तलाक
 بیوی,زوجة,biwi,wife,wives,बीवी
 یتیم,yateem,yatim,orphan,यतीम
 صدقہ,خیرات,sadqa,sadqah,sadaqa,khairat,charity,alms,सदक़ा,सदका,ख़ैरात
@@ -128,7 +168,7 @@ const TOP=`صبر,sabr,sabar,patience,patient,सब्र
 مہدی,mahdi,mehdi,महदी
 شفاعت,shafaat,intercession,शफ़ाअत
 درود,darood,durood,blessings,दुरूद`.split('\n').map(l=>l.split(','));
-const STOP=new Set(split(`ka ki ke kay ko ne nay se say mein main me hai hain he tha thi the wo woh wala wali vo ye yeh aur or jo jab to ek aik koi kisi kuch par pe bhi hi na nahi nahin kya kia kaha kehte tha farmaya aap ap apne hazrat nabi rasool rasul allah sallallahu alaihi wasallam saw pbuh hadith hadees hadis hadeeth ayat aayat waqia waqiya wakia bare baare bary bat baat wali batao bata do dikhao mujhe muje mera chahiye dhundo search topic liye the a an and or of in on at to is was were are be about when what which who he she his her him it that this said says say for with from as by there if then prophet messenger muhammad ho hota karna karne karte kar
+const STOP=new Set(split(`kab kaise kese kitna kitni kitne kyun kahan کب کیسے کتنا کتنی کتنے کیوں کہاں कब कैसे कितना कितनी कितने क्यों कहाँ ka ki ke kay ko ne nay se say mein main me hai hain he tha thi the wo woh wala wali vo ye yeh aur or jo jab to ek aik koi kisi kuch par pe bhi hi na nahi nahin kya kia kaha kehte tha farmaya aap ap apne hazrat nabi rasool rasul allah sallallahu alaihi wasallam saw pbuh hadith hadees hadis hadeeth ayat aayat waqia waqiya wakia bare baare bary bat baat wali batao bata do dikhao mujhe muje mera chahiye dhundo search topic liye the a an and or of in on at to is was were are be about when what which who he she his her him it that this said says say for with from as by there if then prophet messenger muhammad ho hota karna karne karte kar
 کا کی کے کو نے سے میں ہے ہیں تھا تھی تھے وہ یہ اور جو جب تو ایک کوئی کسی کچھ پر پہ بھی ہی نہ نہیں کیا کہا کہ کہتے فرمایا آپ اپنے حضرت نبی رسول اللہ صلی علیہ وسلم حدیث احادیث حدیثیں آیت آیات واقعہ واقعے بارے بات باتیں والی والا بتاؤ دکھاؤ مجھے میرا چاہیے متعلق لیے ہو ہوتا کرنا کرنے کرتے کر من في عن على ما قال رسول هل يا
 की के का को ने से में है हैं था थी थे वो वह ये यह और जो जब तो एक कोई किसी कुछ पर पे भी ही न ना नहीं क्या कहा कि कहते फरमाया फ़रमाया आप अपने हज़रत नबी रसूल अल्लाह सल्लल्लाहु अलैहि वसल्लम हदीस हदीसें आयत आयतें वाकया वाक़या वाक्या बारे बात वाली वाला बताओ दिखाओ मुझे मेरा चाहिए लिए मुताल्लिक हो होता करना करने करते कर`));
 const URF=/^(ka|ki|ke|kay|ko|ne|nay|se|mein|hai|hain|tha|thi|wo|woh|ye|yeh|aur|jo|jab|koi|kisi|par|bhi|nahi|kya|farmaya|aap|hazrat|wali|wala|bare|baare|liye|karna|karne)$/;
@@ -155,18 +195,22 @@ const parse=q=>{let raw=split(q),t=raw.filter(w=>!STOP.has(w)&&w.length>1);if(!t
   if(!L&&!D&&(e===undefined||G.df[e]<3))sound(s).forEach(([i,x])=>add(i,x*.7));
   if(!m.size)near(s).forEach(([i,x])=>add(i,x));
   return{w,m}})};
-const run=async(q,keep=()=>true)=>{await loadVocab();const T=parse(q),N=G.N,ok=T.filter(t=>t.m.size);if(!ok.length)return{h:[],v:[],words:[],T};
- const need=[...new Set(ok.flatMap(t=>[...t.m.keys()].map(i=>i%G.S)))];const S=new Map(await Promise.all(need.map(async n=>[n,await shard(n)])));
- const tot=new Float32Array(N),cov=new Float32Array(N),idf=i=>Math.log(1+(N-G.df[i]+.5)/(G.df[i]+.5));let full=0;
- for(const t of ok){const b=new Float32Array(N);let mx=0;
-  for(const[i,x]of t.m){const u=b64(S.get(i%G.S).get(G.v[i])||''),I=idf(i);mx=Math.max(mx,x*I);
-   for(let p=0,d=-1;p<u.length;){let v=0,s=0,c;do{c=u[p++];v|=(c&127)<<s;s+=7}while(c&128);d+=(v>>3)+1;const f=v&7,l=(G.dl[d]*8+4)/160,z=x*I*f*2.2/(f+1.2*(.45+.55*l));if(z>b[d])b[d]=z}}
-  full+=mx;for(let d=0;d<N;d++)if(b[d]){tot[d]+=b[d];cov[d]+=mx}}
+const run=async(q,keep=()=>true)=>{await loadVocab();const T=parse(q),N=G.N,ok=T.filter(t=>t.m.size),B=G.G,ng=B.length-1;if(!ok.length)return{g:Array(ng).fill([]),words:[],T};
  let cos=null;
- try{await loadVec();const K=G.dim,qv=new Float32Array(K);for(const t of ok)for(const[i,x]of t.m)if(i<G.t){const w=x*idf(i)*TS[i]/255/Math.sqrt(t.m.size);for(let k=0;k<K;k++)qv[k]+=w*TV[i*K+k]}
-  const n=Math.hypot(...qv)||1;cos=new Float32Array(N);for(let d=0;d<N;d++){let s=0,m=0;for(let k=0;k<K;k++){const y=DV[d*K+k];s+=qv[k]*y;m+=y*y}cos[d]=s/n/Math.sqrt(m||1)}}catch{}
- const rank=(a,b,min)=>{let mx=0;for(let d=a;d<b;d++){if(tot[d]&&(d>=G.H||keep(d))){tot[d]*=.35+.65*(cov[d]/full)**1.5;mx=Math.max(mx,tot[d])}}
-  const o=[];for(let d=a;d<b;d++){if(d<G.H&&!keep(d))continue;const s=(mx?tot[d]/mx:0)+(cos?(ok.length<3?.45:.3)*Math.max(0,cos[d]):0);if(tot[d]&&cov[d]/full>min||cos&&ok.length<3&&cos[d]>.8)o.push([d,s,cov[d]/full])}return o.sort((x,y)=>y[1]-x[1])};
- return{h:rank(0,G.H,ok.length>3?.4:.3).slice(0,300),v:rank(G.H,N,ok.length>3?.4:.3).slice(0,40).map(x=>[x[0]-G.H,x[1],x[2]]),words:ok.flatMap(t=>[...t.m].filter(x=>x[1]>=.5).map(x=>G.v[x[0]])),T}};
-return{init:f=>{get=f},run,warm:()=>loadVocab().catch(()=>{}),norm:w=>stem(clean(w)),dbg:T=>T.map(t=>t.w+'→'+[...t.m].map(([i,x])=>G.v[i]+':'+x).join(' '))}})();
+ try{await loadVec();const K=G.dim,qv=new Float32Array(K);G.fv=G.fv||b64(G.fl);
+  for(const t of ok){const c=new Float32Array(K);let any=0;for(const[i,x]of t.m)if(i<G.t){const w=x*idf(i)*TS[i]/255/Math.sqrt(t.m.size);any=1;for(let k=0;k<K;k++){qv[k]+=w*TV[i*K+k];c[k]+=x*TV[i*K+k]}}
+   // Arabic words of the fiqh books that this library uses with the same meaning
+   t.x=[];if(any){const n=Math.hypot(...c)||1;const o=[];for(let i=0;i<G.t;i++){if(!G.fv[i]||t.m.has(i))continue;let s=0,m=0;for(let k=0;k<K;k++){const y=TV[i*K+k];s+=c[k]*y;m+=y*y}s/=n*Math.sqrt(m||1);if(s>.8)o.push([i,s])}t.x=o.sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i,s])=>[i,.45*s])}}
+  const n=Math.hypot(...qv)||1;cos=new Float32Array(N);for(let d=0;d<N;d++){let s=0,m=0;for(let k=0;k<K;k++){const y=DV[d*K+k];s+=qv[k]*y;m+=y*y}cos[d]=s/n/Math.sqrt(m||1)}}catch{ok.forEach(t=>t.x=[])}
+ const need=[...new Set(ok.flatMap(t=>[...t.m.keys(),...t.x.map(x=>x[0])].map(i=>i%G.S)))];const S=new Map(await Promise.all(need.map(async n=>[n,await shard(n)])));
+ const tot=new Float32Array(N),cov=new Float32Array(N);let full=0;
+ for(const t of ok){const b=new Float32Array(N);let mx=0;
+  for(const[i,x,far]of[...t.m,...t.x.map(y=>[y[0],y[1],1])]){const u=b64(S.get(i%G.S).get(G.v[i])||''),I=idf(i);if(!far)mx=Math.max(mx,x*I);
+   for(let p=0,d=-1;p<u.length;){let v=0,s=0,c;do{c=u[p++];v|=(c&127)<<s;s+=7}while(c&128);d+=(v>>3)+1;if(far&&(d<B[1]||d>=B[3]))continue;const f=v&7,l=(G.dl[d]*8+4)/160,z=x*I*f*2.2/(f+1.2*(.45+.55*l));if(z>b[d])b[d]=z}}
+  full+=mx;for(let d=0;d<N;d++)if(b[d]){tot[d]+=b[d];cov[d]+=mx}}
+ const min=ok.length>3?.4:.3,rank=(a,b,cap,m0)=>{let mx=0;const use=d=>d>=G.H||keep(d);for(let d=a;d<b;d++)if(tot[d]&&use(d)){tot[d]*=.35+.65*Math.pow(cov[d]/full,1.5);mx=Math.max(mx,tot[d])}
+  const o=[];for(let d=a;d<b;d++){if(!use(d))continue;const s=(mx?tot[d]/mx:0)+(cos?(ok.length<3?.45:.3)*Math.max(0,cos[d]):0);if(tot[d]&&cov[d]/full>m0||cos&&ok.length<3&&cos[d]>.8)o.push([d,s,cov[d]/full])}return o.sort((x,y)=>y[1]-x[1]).slice(0,cap)};
+ return{g:B.slice(0,-1).map((a,i)=>rank(a,B[i+1],i==3?40:300,i==2&&ok.length>1?.5:min).map(x=>i==3?[x[0]-G.H,x[1],x[2]]:x)),words:ok.flatMap(t=>[...[...t.m].filter(x=>x[1]>=.5),...t.x].map(x=>G.v[x[0]])),T}};
+const idf=i=>Math.log(1+(G.N-G.df[i]+.5)/(G.df[i]+.5));
+return{voc:i=>G.v[i],init:f=>{get=f},run,warm:()=>loadVocab().catch(()=>{}),norm:w=>stem(clean(w)),dbg:T=>T.map(t=>t.w+'→'+[...t.m].map(([i,x])=>G.v[i]+':'+x).join(' '))}})();
 if(typeof module!='undefined')module.exports=Engine;
