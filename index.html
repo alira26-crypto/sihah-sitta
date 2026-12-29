@@ -106,7 +106,7 @@ footer{background:var(--cob);color:#fff;padding-block:18px}footer p{margin:0}
 </style>
 <main class="w" id="app"><p class="msg">لائبریری کھل رہی ہے…</p></main>
 <footer><div class="w"><p>دینی مسئلے یا فتوے کے لیے کسی مستند عالم سے رجوع کریں۔ مکی و مدنی اور آیات کا ربط خودکار طریقے سے، دلیل کے ساتھ دکھایا گیا ہے۔</p></div></footer>
-<script src="engine.js?v=4"></script>
+<script src="engine.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),A=$('app');
@@ -123,7 +123,7 @@ const n3=n=>Number(n).toLocaleString('en');
 let C,X,S,V=null,K=[],show={u:true,e:true};
 try{Object.assign(show,JSON.parse(localStorage.getItem('sitta-show')||'{}'))}catch{}
 const cache=new Map();
-const get=async(p,n=0)=>{try{const r=await fetch(p+'?v=4');if(!r.ok)throw Error(r.status);return await r.json()}catch(e){if(n>2)throw e;await new Promise(k=>setTimeout(k,600*(n+1)));return get(p,n+1)}};
+const get=async(p,n=0)=>{try{const r=await fetch(p+'?v=5');if(!r.ok)throw Error(r.status);return await r.json()}catch(e){if(n>2)throw e;await new Promise(k=>setTimeout(k,600*(n+1)));return get(p,n+1)}};
 const chap=async(b,c)=>{const k=K[b]+'-'+C[b].c[c][4];if(!cache.has(k)){const p=get(k+'.json').then(l=>{const m={};l.forEach(r=>(m[r.c]=m[r.c]||[]).push(r));return m});p.catch(()=>cache.delete(k));cache.set(k,p)}return(await cache.get(k))[c]};
 const norm=s=>s.toLowerCase().replace(/[\u064b-\u065f\u0670\u0640\u200b-\u200f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىئی]/g,'ي').replace(/ؤ/g,'و').replace(/[ةۃہھۂ]/g,'ه').replace(/ک/g,'ك');
 const verses=async()=>{if(!V)V=new Map((await get('quran.json')).map(r=>[r[0]*1000+r[1],r]));return V};
